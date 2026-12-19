@@ -1,0 +1,6 @@
+# WOX Lubricants — Robots Configuration
+# Update the Sitemap URL once the production domain is confirmed.
+User-agent: *
+Allow: /
+
+# Sitemap: https://YOUR-PRODUCTION-DOMAIN/sitemap.xml

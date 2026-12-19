@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  /* Official WOX Lubricants Brand Palette */
+  --color-wox-maroon: #43101F;
+  --color-wox-maroon-deep: #2A0913;
+  --color-wox-maroon-soft: #5A192D;
+  --color-power-red: #D91E2A;
+  --color-power-red-hover: #B81621;
+  --color-ride-blue: #1B4FA8;
+  --color-ride-blue-deep: #102D63;
+  --color-ride-blue-bright: #2B6AD4;
+  --color-carbon: #16161D;
+  --color-carbon-elevated: #1E1E27;
+  --color-carbon-border: #2B2B36;
+  --color-mist: #F6F3F1;
+  --color-mist-warm: #EDE7E2;
+  --color-oil-gold: #E8B93A;
+
+  /* Official Brand Typography */
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #16161D;
+    color: #F6F3F1;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Brand Typography Utility Classes */
+.font-display {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.96;
+}
+
+.font-descriptor {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+/* Precision Diagonal Accent Cut */
+.wox-clip-angle {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0% 100%);
+}
+
+.wox-clip-btn {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0% 100%);
+}
+
+/* Subtle Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #16161D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #43101F;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D91E2A;
+}
+
+/* Smooth Editorial Marquee */
+@keyframes wox-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.wox-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: wox-marquee 30s linear infinite;
+}
+
+.wox-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wox-marquee-track {
+    animation: none;
+  }
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid #D91E2A;
+  outline-offset: 3px;
+}
