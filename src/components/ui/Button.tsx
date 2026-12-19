@@ -25,7 +25,7 @@ const variantStyles: Record<ButtonVariant, string> = {
   secondary:
     'bg-[#43101F] text-[#F6F3F1] hover:bg-[#5A192D] border border-[#5A192D]/80',
   ghostLight:
-    'bg-transparent text-[#F6F3F1] border border-[#F6F3F1]/35 hover:border-[#F6F3F1] hover:bg-[#F6F3F1]/10',
+    'bg-[#16161D]/35 text-white border border-white/75 hover:border-white hover:bg-white hover:text-[#16161D]',
   ghostDark:
     'bg-transparent text-[#16161D] border border-[#16161D]/25 hover:border-[#43101F] hover:bg-[#43101F] hover:text-[#F6F3F1]',
   blue:

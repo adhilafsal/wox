@@ -65,9 +65,8 @@ export function HeroSection() {
     offset: ['start start', 'end start'],
   });
 
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
-  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0.15]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '10%']);
+  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '6%']);
 
   return (
     <section
@@ -126,90 +125,90 @@ export function HeroSection() {
       {/* Live Subtle Flowing Oil & Ember Canvas */}
       <LiquidOilCanvas intensity="subtle" />
 
-      {/* Brand-Tuned Atmospheric Scrims */}
+      {/* Brand-Tuned Atmospheric Scrims — crisp dark left, vivid rider right */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#16161D]/96 via-[#16161D]/74 to-[#16161D]/28"
+        className="absolute inset-0 bg-gradient-to-r from-[#16161D]/92 via-[#16161D]/55 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#16161D] via-transparent to-[#16161D]/55"
+        className="absolute inset-0 bg-gradient-to-t from-[#16161D]/90 via-transparent to-[#16161D]/45"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_66%,rgba(67,16,31,0.52)_0%,rgba(217,30,42,0.12)_35%,transparent_72%)]"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_82%_62%,rgba(67,16,31,0.42)_0%,rgba(217,30,42,0.1)_38%,transparent_70%)]"
       />
 
       {/* Official Diagonal Corner Accent */}
       <div
         aria-hidden="true"
-        className="hidden md:block pointer-events-none absolute -bottom-1 -left-1 w-44 lg:w-64 h-16 lg:h-24 bg-[#D91E2A]/85"
+        className="hidden md:block pointer-events-none absolute -bottom-1 -left-1 w-40 lg:w-56 h-14 lg:h-20 bg-[#D91E2A]/90"
         style={{ clipPath: 'polygon(0 28%, 0 100%, 100% 100%)' }}
       />
 
       {/* Top Nav Spacer */}
-      <div className="h-20 sm:h-24 shrink-0" aria-hidden="true" />
+      <div className="h-20 sm:h-22 shrink-0" aria-hidden="true" />
 
-      {/* Main Responsive Hero Typography & CTAs */}
+      {/* Main Responsive Hero Typography & CTAs — fits cleanly above the fold */}
       <motion.div
-        style={prefersReduced ? undefined : { y: textY, opacity: contentOpacity }}
-        className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12 py-8 sm:py-12 lg:py-16"
+        style={prefersReduced ? undefined : { y: textY }}
+        className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12 py-6 sm:py-8 lg:py-10"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-9">
             {/* Official Tagline Eyebrow */}
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, x: -20 }}
+              initial={prefersReduced ? false : { opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.65, delay: 0.08, ease: EASE_HERO }}
-              className="mb-5 sm:mb-6 flex flex-wrap items-center gap-x-4 gap-y-2"
+              transition={{ duration: 0.6, delay: 0.06, ease: EASE_HERO }}
+              className="mb-4 sm:mb-5 flex flex-wrap items-center gap-x-3.5 gap-y-1.5"
             >
               <span className="inline-block h-[2px] w-8 sm:w-10 bg-[#D91E2A]" aria-hidden="true" />
-              <span className="font-descriptor text-[0.64rem] sm:text-[0.76rem] text-[#E8B93A]">
+              <span className="font-descriptor text-[0.64rem] sm:text-[0.74rem] text-[#E8B93A]">
                 {brandInfo.tagline}.
               </span>
-              <span className="hidden sm:inline-block h-3 w-px bg-[#F6F3F1]/25" aria-hidden="true" />
-              <span className="hidden sm:inline-block font-descriptor text-[0.62rem] text-[#F6F3F1]/58">
+              <span className="hidden sm:inline-block h-3 w-px bg-[#F6F3F1]/30" aria-hidden="true" />
+              <span className="hidden sm:inline-block font-descriptor text-[0.6rem] text-[#F6F3F1]/70">
                 UAE · India · Africa Exports
               </span>
             </motion.div>
 
-            {/* Monumental Fluid Display Headline (safe from 320px to 1920px+) */}
+            {/* Razor-Sharp 2-Line Display Headline (never overlaps rider on desktop/laptop) */}
             <motion.h1
-              initial={prefersReduced ? false : { opacity: 0, y: 34 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.16, ease: EASE_HERO }}
-              className="font-display text-[clamp(2.2rem,8.4vw,6.8rem)] leading-[0.91] tracking-[-0.03em] text-[#F6F3F1]"
+              transition={{ duration: 0.72, delay: 0.14, ease: EASE_HERO }}
+              className="font-display text-[clamp(2rem,4.9vw,4.55rem)] leading-[0.96] tracking-[-0.025em] text-white"
             >
-              <span className="block">POWER YOUR RIDE.</span>
-              <span className="block mt-1.5 sm:mt-2">
+              <span className="block lg:whitespace-nowrap">POWER YOUR RIDE.</span>
+              <span className="block mt-1 sm:mt-1.5 lg:whitespace-nowrap">
                 PROTECT YOUR{' '}
                 <span className="text-[#D91E2A]">ENGINE.</span>
               </span>
             </motion.h1>
 
-            {/* Supporting Copy & Dual CTAs */}
+            {/* Supporting Copy & Crisp High-Contrast CTAs */}
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.78, delay: 0.34, ease: EASE_HERO }}
-              className="mt-7 sm:mt-10 flex flex-col lg:flex-row lg:items-center gap-6 sm:gap-8 lg:gap-12"
+              transition={{ duration: 0.68, delay: 0.28, ease: EASE_HERO }}
+              className="mt-6 sm:mt-8 flex flex-col gap-5 sm:gap-6"
             >
-              <p className="max-w-md text-[0.94rem] sm:text-[1.05rem] leading-[1.68] text-[#F6F3F1]/82 border-l-2 border-[#D91E2A] pl-4 sm:pl-5">
+              <p className="max-w-lg text-[0.94rem] sm:text-[1.02rem] leading-[1.65] text-[#F6F3F1]/90 border-l-2 border-[#D91E2A] pl-4 sm:pl-5">
                 Discover WOX Lubricants – premium lubrication solutions engineered
                 around <strong className="font-semibold text-white">Power</strong>,{' '}
                 <strong className="font-semibold text-white">Protection</strong> and{' '}
                 <strong className="font-semibold text-white">Performance</strong>.
               </p>
 
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3 shrink-0">
-                <Button href="#products" variant="primary" size="lg" className="w-full sm:w-auto">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 shrink-0">
+                <Button href="#products" variant="primary" size="md" className="w-full sm:w-auto">
                   Explore Our Products
                 </Button>
                 <Button
                   href="#about"
                   variant="ghostLight"
-                  size="lg"
+                  size="md"
                   showArrow={false}
                   className="w-full sm:w-auto"
                 >
