@@ -1,5 +1,4 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { brandVideos, mediaAssets, type MediaAssetKey } from '../../assets';
 import { Button } from '../ui/Button';
@@ -87,23 +86,18 @@ const SCENE_DURATION_MS = 5200;
 export function MotionShowcaseSection() {
   const prefersReduced = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(!prefersReduced);
 
   const hasNativeFilm = Boolean(brandVideos.campaignFilmMp4);
   const scene = reelScenes[activeIndex];
   const asset = mediaAssets[scene.imageKey];
 
   useEffect(() => {
-    if (hasNativeFilm || !isPlaying || prefersReduced) return;
+    if (hasNativeFilm || prefersReduced) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % reelScenes.length);
     }, SCENE_DURATION_MS);
     return () => window.clearInterval(timer);
-  }, [hasNativeFilm, isPlaying, prefersReduced]);
-
-  const goPrev = () =>
-    setActiveIndex((prev) => (prev - 1 + reelScenes.length) % reelScenes.length);
-  const goNext = () => setActiveIndex((prev) => (prev + 1) % reelScenes.length);
+  }, [hasNativeFilm, prefersReduced]);
 
   return (
     <section
@@ -170,7 +164,7 @@ export function MotionShowcaseSection() {
                           : { x: scene.panFrom.x, y: scene.panFrom.y, scale: scene.panFrom.scale }
                       }
                       animate={
-                        prefersReduced || !isPlaying
+                        prefersReduced
                           ? undefined
                           : { x: scene.panTo.x, y: scene.panTo.y, scale: scene.panTo.scale }
                       }
@@ -193,89 +187,42 @@ export function MotionShowcaseSection() {
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E0E13]/92 via-[#0E0E13]/25 to-[#0E0E13]/35"
                 />
 
-                {/* Top Status Pill */}
-                <div className="absolute top-4 left-4 right-4 sm:top-6 sm:left-6 sm:right-6 z-10 flex items-center justify-between gap-4">
-                  <div className="inline-flex items-center gap-2.5 bg-[#16161D]/75 backdrop-blur-md border border-white/15 px-3.5 py-1.5">
-                    <span
-                      className={`h-2 w-2 rounded-full ${isPlaying && !prefersReduced ? 'animate-pulse bg-[#D91E2A]' : 'bg-[#F6F3F1]/45'}`}
-                      aria-hidden="true"
-                    />
-                    <span className="font-descriptor text-[0.58rem] sm:text-[0.62rem] text-white/90">
-                      {isPlaying && !prefersReduced ? 'Animated Reel Playing' : 'Paused'}
-                    </span>
-                  </div>
-
+                {/* Top Counter */}
+                <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 flex items-center justify-end">
                   <span className="font-display text-sm sm:text-base text-white/80 bg-[#16161D]/70 backdrop-blur-md border border-white/12 px-3 py-1">
                     {scene.index} / 0{reelScenes.length}
                   </span>
                 </div>
 
-                {/* Bottom Kinetic Caption & Controls */}
+                {/* Bottom Kinetic Caption */}
                 <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-8 lg:p-10">
-                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={scene.id}
-                        initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={prefersReduced ? undefined : { opacity: 0, y: -12 }}
-                        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                        className="max-w-2xl"
-                      >
-                        <div className="flex items-center gap-3 mb-2.5">
-                          <span
-                            className="h-[2px] w-7"
-                            style={{ backgroundColor: scene.accent }}
-                            aria-hidden="true"
-                          />
-                          <span className="font-descriptor text-[0.62rem] sm:text-[0.66rem] text-[#E8B93A]">
-                            {scene.eyebrow}
-                          </span>
-                        </div>
-                        <h3 className="font-display text-[clamp(1.5rem,3.6vw,2.9rem)] leading-[0.96] text-white">
-                          {scene.title}
-                        </h3>
-                        <p className="mt-2.5 text-[0.86rem] sm:text-[0.96rem] leading-[1.6] text-[#F6F3F1]/80 max-w-xl">
-                          {scene.caption}
-                        </p>
-                      </motion.div>
-                    </AnimatePresence>
-
-                    {/* Playback Controls */}
-                    <div className="flex items-center gap-2.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={goPrev}
-                        aria-label="Previous scene"
-                        className="inline-flex h-10 w-10 items-center justify-center border border-white/25 bg-[#16161D]/70 text-white hover:border-[#D91E2A] hover:bg-[#D91E2A] transition-colors cursor-pointer"
-                      >
-                        <ChevronLeft className="h-4 w-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setIsPlaying((prev) => !prev)}
-                        aria-label={isPlaying ? 'Pause animated reel' : 'Play animated reel'}
-                        className="inline-flex h-10 px-4 items-center gap-2 border border-[#D91E2A] bg-[#D91E2A] text-white hover:bg-[#B81621] transition-colors cursor-pointer"
-                      >
-                        {isPlaying ? (
-                          <Pause className="h-4 w-4" />
-                        ) : (
-                          <Play className="h-4 w-4" />
-                        )}
-                        <span className="font-descriptor text-[0.6rem] hidden sm:inline">
-                          {isPlaying ? 'Pause' : 'Play'}
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={scene.id}
+                      initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={prefersReduced ? undefined : { opacity: 0, y: -12 }}
+                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                      className="max-w-2xl"
+                    >
+                      <div className="flex items-center gap-3 mb-2.5">
+                        <span
+                          className="h-[2px] w-7"
+                          style={{ backgroundColor: scene.accent }}
+                          aria-hidden="true"
+                        />
+                        <span className="font-descriptor text-[0.62rem] sm:text-[0.66rem] text-[#E8B93A]">
+                          {scene.eyebrow}
                         </span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={goNext}
-                        aria-label="Next scene"
-                        className="inline-flex h-10 w-10 items-center justify-center border border-white/25 bg-[#16161D]/70 text-white hover:border-[#D91E2A] hover:bg-[#D91E2A] transition-colors cursor-pointer"
-                      >
-                        <ChevronRight className="h-4 w-4" />
-                      </button>
-                    </div>
-                  </div>
+                      </div>
+                      <h3 className="font-display text-[clamp(1.5rem,3.6vw,2.9rem)] leading-[0.96] text-white">
+                        {scene.title}
+                      </h3>
+                      <p className="mt-2.5 text-[0.86rem] sm:text-[0.96rem] leading-[1.6] text-[#F6F3F1]/80 max-w-xl">
+                        {scene.caption}
+                      </p>
+                    </motion.div>
+                  </AnimatePresence>
 
                   {/* Interactive Chapter Scrub Rail */}
                   <div className="mt-6 grid grid-cols-5 gap-2">
@@ -295,11 +242,11 @@ export function MotionShowcaseSection() {
                           )}
                           {active && (
                             <motion.span
-                              key={`${item.id}-${isPlaying ? 'play' : 'pause'}`}
+                              key={item.id}
                               initial={{ scaleX: 0 }}
-                              animate={{ scaleX: isPlaying && !prefersReduced ? 1 : 0.45 }}
+                              animate={{ scaleX: prefersReduced ? 1 : 1 }}
                               transition={{
-                                duration: isPlaying && !prefersReduced ? SCENE_DURATION_MS / 1000 : 0.3,
+                                duration: prefersReduced ? 0 : SCENE_DURATION_MS / 1000,
                                 ease: 'linear',
                               }}
                               className="absolute inset-0 origin-left bg-[#D91E2A]"
